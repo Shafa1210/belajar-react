@@ -1,0 +1,15 @@
+@import "tailwindcss";
+
+@theme {
+  --color-primary: #299D91;
+  --color-secondary: #525256;
+  --color-defaultBlack: #191919;
+  --color-gray-01: #666666;
+  --color-gray-02: #878787;
+  --color-gray-03: #9F9F9F;
+  --color-gray-05: #E8E8E8;
+  --color-special-bg: rgba(210, 210, 210, 0.25);
+  --color-special-bg2: rgba(255, 255, 255, 0.7);
+  --color-special-bg3: rgba(255, 255, 255, 0.08);
+  --color-special-mainBg: #F4F5F7;
+}
