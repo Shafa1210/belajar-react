@@ -19,6 +19,12 @@ import TransportSVG from "../../assets/icons/Transport.svg?react";
 import ArrowRightSVG from "../../assets/icons/ArrowRight.svg?react";
 import ArrowDownSVG from "../../assets/icons/arrow-down.svg?react";
 import ArrowUpSVG from "../../assets/icons/uparrow.svg?react";
+import EditSVG from "../../assets/icons/Edit.svg?react";
+import MastercardSVG from "../../assets/icons/Mastercard.svg?react";
+import VisaSVG from "../../assets/icons/Visa.svg?react";
+import TargetSVG from "../../assets/icons/Target.svg?react";
+import AwardSVG from "../../assets/icons/Award.svg?react";
+import ArrowUpRightSVG from "../../assets/icons/ArrowUpRight.svg?react";
 
 const createIcon =
   (SVGComponent) =>
@@ -47,6 +53,12 @@ const Icon = {
   ArrowRight: createIcon(ArrowRightSVG),
   ArrowDown: createIcon(ArrowDownSVG),
   ArrowUp: createIcon(ArrowUpSVG),
+  Edit: createIcon(EditSVG),
+  Mastercard: createIcon(MastercardSVG),
+  Visa: createIcon(VisaSVG),
+  Target: createIcon(TargetSVG),
+  Award: createIcon(AwardSVG),
+  ArrowUpRight: createIcon(ArrowUpRightSVG),
 };
 
 export default Icon;
