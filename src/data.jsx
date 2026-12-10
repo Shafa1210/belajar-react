@@ -89,7 +89,7 @@ export const expensesBreakdowns = [
   {
     id: 6,
     category: "Others",
-    amount: 50,
+    amount: 650,
     percentage: 23,
     icon: <Icon.Other />,
     arrow: (
@@ -140,7 +140,7 @@ export const expensesStatistics = {
     {
       id: 6,
       date: "22 Fri",
-      amountThisWeek: 250000,
+      amountThisWeek: 25000,
       amountLastWeek: 10000,
     },
     {
@@ -295,6 +295,6 @@ export const goals = {
   id: 1,
   targetAmount: 20000,
   presentAmount: 12500,
-  month: 5,
+  month: 11,
   year: 2023,
 };

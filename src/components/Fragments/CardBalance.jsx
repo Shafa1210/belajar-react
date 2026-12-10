@@ -15,9 +15,7 @@ function CardBalance(props) {
           data={data.map((item) => (
             <div key={item.id} className="p-2">
               <div className="flex justify-between">
-                <div className="text-2xl font-bold">
-                  ${item.balance.toLocaleString()}
-                </div>
+                <div className="text-2xl font-bold">${item.balance}</div>
                 <div>
                   <Link to="/balance">All account</Link>
                 </div>
@@ -34,9 +32,7 @@ function CardBalance(props) {
                 <div className="flex flex-col justify-between">
                   <div className="ms-auto">{item.logo}</div>
                   <div className="flex">
-                    <span className="text-xl font-bold">
-                      ${item.balance.toLocaleString()}
-                    </span>
+                    <span className="text-xl font-bold">${item.balance}</span>
                     <div className="bg-white text-primary rounded-full ms-2 flex items-center">
                       <Icon.ArrowUpRight />
                     </div>
