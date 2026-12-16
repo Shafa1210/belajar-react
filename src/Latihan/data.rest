@@ -1,0 +1,14 @@
+### get goals
+GET https://jwt-auth-eight-neon.vercel.app/goals
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOjM0OSwibmFtZSI6IlNIQUZBIiwiZW1haWwiOiIxMTEyMDI0MTU4ODNAbWhzLmRpbnVzLmFjLmlkIiwiaWF0IjoxNzk3MzkxMDk4LCJleHAiOjE3OTc0Nzc0OTh9.iu5y1WLl4MjtVyZ_gSZsFAzQ7P53WR-YOhwJW_lg7W0
+Content-Type: application/json
+
+### post goals
+POST https://jwt-auth-eight-neon.vercel.app/goals
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOjM0OSwibmFtZSI6IlNIQUZBIiwiZW1haWwiOiIxMTEyMDI0MTU4ODNAbWhzLmRpbnVzLmFjLmlkIiwiaWF0IjoxNzk3MzkxMDk4LCJleHAiOjE3OTc0Nzc0OTh9.iu5y1WLl4MjtVyZ_gSZsFAzQ7P53WR-YOhwJW_lg7W0   
+Content-Type: application/json
+
+{
+  "target_amount": 6000,
+  "present_amount": 4100
+}
