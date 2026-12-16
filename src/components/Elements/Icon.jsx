@@ -40,6 +40,7 @@ const Icon = {
   Goal: createIcon(GoalSVG),
   Setting: createIcon(SettingSVG),
   Detail: createIcon(DetailSVG),
+  ChevronRight: createIcon(DetailSVG),
   Logout: createIcon(LogoutSVG),
   Adobe: createIcon(AdobeSVG),
   Figma: createIcon(FigmaSVG),
