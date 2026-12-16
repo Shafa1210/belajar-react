@@ -5,8 +5,8 @@ import NotificationsIcon from "@mui/icons-material/Notifications";
 import Icon from "../Elements/Icon";
 import { NavLink } from "react-router-dom";
 import { AuthContext } from "../../context/authContext";
-import { ThemeContext } from "../../context/themeContext";
-import { logoutService } from "../../services/authService";
+import { ThemeContext } from "../../context/ThemeContext";
+import { logoutService } from "../../services/AuthService";
 function MainLayout(props) {
   const { children } = props;
 
