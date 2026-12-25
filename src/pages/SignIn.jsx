@@ -7,12 +7,14 @@ import { AuthContext } from "../context/authContext";
 function SignIn() {
   const { login } = useContext(AuthContext);
 
-  const handleLogin = async (email, password) => {
+  const handleLogin = async (email, password, setSubmitting) => {
     try {
       const { refreshToken } = await loginService(email, password);
       login(refreshToken);
     } catch (err) {
       console.error(err.msg);
+    } finally {
+      if (setSubmitting) setSubmitting(false);
     }
   };
 
