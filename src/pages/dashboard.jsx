@@ -6,7 +6,6 @@ import CardUpcomingBill from "../components/Fragments/CardUpcomingBill";
 import CardRecentTransaction from "../components/Fragments/CardRecentTransaction";
 import CardStatistic from "../components/Fragments/CardStatistic";
 import CardExpenseBreakdown from "../components/Fragments/CardExpenseBreakdown";
-import AppSnackbar from "../components/Elements/AppSnackbar";
 import {
   balances,
   bills,
@@ -16,6 +15,7 @@ import {
 } from "../data";
 import { goalService } from "../services/dataService";
 import { AuthContext } from "../context/authContext";
+import AppSnackbar from "../components/Elements/AppSnackbar";
 
 function Dashboard() {
   const [goals, setGoals] = useState({});
@@ -31,29 +31,37 @@ function Dashboard() {
     setSnackbar((prev) => ({ ...prev, open: false }));
   };
 
-  const fetchGoals = async () => {
-    try {
-      const data = await goalService();
-      setGoals(data);
-    } catch (err) {
-      console.error("Gagal mengambil data goals:", err);
-      if (err.status === 401) {
-        logout();
-      } else {
+  useEffect(() => {
+    let active = true;
+
+    const fetchGoals = async () => {
+      try {
+        const data = await goalService();
+        if (active) {
+          setGoals(data);
+        }
+      } catch (err) {
+        if (!active) return;
+
+        if (err?.status === 401) {
+          logout();
+          return;
+        }
+
         setSnackbar({
           open: true,
           message: "Gagal mengambil data goals",
           severity: "error",
         });
       }
-    }
-  };
+    };
 
-  useEffect(() => {
     fetchGoals();
-  }, []);
 
-  console.log(goals);
+    return () => {
+      active = false;
+    };
+  }, [logout]);
 
   return (
     <MainLayout>
@@ -77,6 +85,7 @@ function Dashboard() {
           <CardExpenseBreakdown data={expensesBreakdowns} />
         </div>
       </div>
+
       <AppSnackbar
         open={snackbar.open}
         message={snackbar.message}

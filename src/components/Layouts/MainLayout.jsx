@@ -4,9 +4,10 @@ import Input from "../Elements/Input";
 import NotificationsIcon from "@mui/icons-material/Notifications";
 import Icon from "../Elements/Icon";
 import { NavLink } from "react-router-dom";
-import { AuthContext } from "../../context/authContext";
 import { ThemeContext } from "../../context/ThemeContext";
+import { AuthContext } from "../../context/authContext";
 import { logoutService } from "../../services/AuthService";
+
 function MainLayout(props) {
   const { children } = props;
 
@@ -42,15 +43,14 @@ function MainLayout(props) {
       await logoutService();
       logout();
     } catch (err) {
-      console.error(err);
-      if (err.status === 401) {
+      if (err?.status === 401) {
         logout();
+        return;
       }
+      console.error(err);
     }
   };
 
-    console.log({ Logo, Input, NotificationsIcon, NavLink, ...Icon });
-console.log(menu.map((m) => [m.name, m.icon?.type]));
   return (
     <>
       <div className={`flex min-h-screen ${theme.name}`}>
